@@ -1,0 +1,323 @@
+/* 🐒 Monkey Typewriter — cute theme: monkey brown, banana yellow, baby pink */
+
+:root {
+  --brown: #8d6248;        /* monkey fur */
+  --brown-dark: #5e3f2c;   /* monkey outline / text */
+  --brown-light: #c9a285;  /* light fur */
+  --banana: #ffe135;       /* banana yellow */
+  --banana-dark: #f4c430;
+  --pink: #ffd1dc;         /* baby pink */
+  --pink-soft: #fff0f4;    /* near-white pink */
+  --pink-deep: #f7a8bc;
+  --card-radius: 24px;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--brown-dark);
+  background:
+    radial-gradient(circle at 15% 20%, var(--pink) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, #ffeec2 0%, transparent 45%),
+    var(--pink-soft);
+  padding: 1rem clamp(0.5rem, 4vw, 3rem) 2rem;
+}
+
+/* ---------- header ---------- */
+
+.app-header { text-align: center; }
+.app-header h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  margin: 0.5rem 0 0;
+  color: var(--brown);
+  text-shadow: 2px 2px 0 var(--pink);
+}
+.tagline { margin: 0.25rem 0 1.25rem; color: var(--brown); opacity: 0.8; }
+
+.wiggle { display: inline-block; animation: wiggle 2.5s ease-in-out infinite; }
+.wiggle.delay { animation-delay: 1.25s; }
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg) translateY(-3px); }
+}
+
+/* ---------- cards & layout ---------- */
+
+.card {
+  background: #fffdf8;
+  border: 3px solid var(--brown-light);
+  border-radius: var(--card-radius);
+  box-shadow: 0 6px 0 var(--pink), 0 10px 24px rgba(141, 98, 72, 0.15);
+  padding: 1.25rem;
+}
+
+.setup-card { max-width: 880px; margin: 0 auto; }
+.setup-card h2 { margin-top: 0; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.9rem;
+}
+.field { display: flex; flex-direction: column; gap: 0.35rem; font-weight: bold; }
+.field select, .field input:not([type="checkbox"]) {
+  /* margin-top: auto sticks controls to the bottom of the row so they align
+     even when labels wrap; appearance: none + fixed height keeps selects and
+     number inputs visually identical. */
+  margin-top: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 3rem;
+  font: inherit;
+  color: var(--brown-dark);
+  padding: 0 0.8rem;
+  border: 2px solid var(--brown-light);
+  border-radius: 14px;
+  background: var(--pink-soft);
+  outline-color: var(--pink-deep);
+}
+/* Cute pill switch for the animation toggle. */
+.field input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: auto 0 0;
+  width: 5.5rem;
+  height: 3rem;
+  border: 2px solid var(--brown-light);
+  border-radius: 999px;
+  background: var(--pink-soft);
+  position: relative;
+  cursor: pointer;
+  outline-color: var(--pink-deep);
+  transition: background 0.2s;
+}
+.field input[type="checkbox"]::after {
+  content: "🙈";
+  position: absolute;
+  left: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  transition: left 0.2s;
+}
+.field input[type="checkbox"]:checked { background: var(--banana); }
+.field input[type="checkbox"]:checked::after { content: "✨"; left: calc(100% - 2rem); }
+
+.field select {
+  cursor: pointer;
+  padding-right: 2.2rem;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="%235e3f2c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+}
+
+.preview-wrap h3, .pane h3 { margin: 1rem 0 0.5rem; color: var(--brown); }
+
+.big-btn {
+  display: block;
+  margin: 1.25rem auto 0;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--brown-dark);
+  background: linear-gradient(180deg, var(--banana), var(--banana-dark));
+  border: 3px solid var(--brown);
+  border-radius: 999px;
+  padding: 0.7rem 2rem;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--brown);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.big-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--brown); }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--brown); }
+.big-btn:disabled { opacity: 0.6; cursor: wait; }
+.small-btn { font-size: 1rem; margin: 0; padding: 0.5rem 1.2rem; }
+
+.speed-notice {
+  background: linear-gradient(120deg, #fff7d6, var(--pink-soft));
+  border: 2px dashed var(--banana-dark);
+  border-radius: 14px;
+  padding: 0.5rem 0.9rem;
+  margin: 0.75rem 0 0;
+  font-weight: bold;
+}
+
+.perf-warning {
+  background: linear-gradient(120deg, #ffe3e3, var(--pink-soft));
+  border-color: #e57373;
+}
+
+.dict-status { text-align: center; min-height: 1.2em; font-weight: bold; }
+.dict-status.error { color: #c0392b; }
+
+.hidden { display: none !important; }
+
+/* ---------- session bar: monkey + stats ---------- */
+
+#session-screen { max-width: 1100px; margin: 0 auto; display: grid; gap: 1rem; }
+
+.session-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: linear-gradient(120deg, var(--pink) 0%, #ffe9b8 100%);
+}
+
+.monkey-stage { position: relative; width: 110px; height: 80px; flex: none; }
+.monkey { position: absolute; top: -6px; left: 28px; font-size: 3rem; }
+.monkey.typing { animation: head-bob 0.35s ease-in-out infinite; }
+.typewriter { position: absolute; bottom: -14px; left: 22px; font-size: 3.4rem; }
+.monkey-arm {
+  position: absolute; bottom: 26px; font-size: 1.4rem; opacity: 0;
+}
+.monkey-arm.typing { opacity: 1; }
+.monkey-arm.left  { left: 14px; transform: scaleX(-1); }
+.monkey-arm.right { right: 14px; }
+.monkey-arm.left.typing  { animation: arm-tap 0.3s ease-in-out infinite; }
+.monkey-arm.right.typing { animation: arm-tap 0.3s ease-in-out infinite 0.15s; }
+
+@keyframes head-bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(3px) rotate(3deg); }
+}
+@keyframes arm-tap {
+  0%, 100% { transform: translateY(0) scaleX(var(--flip, 1)); }
+  50% { transform: translateY(8px) scaleX(var(--flip, 1)); }
+}
+.monkey-arm.left { --flip: -1; }
+
+.session-stats { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.session-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.modal-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; align-items: center; min-width: 70px; }
+.stat span { font-size: 1.4rem; font-weight: bold; color: var(--brown-dark); }
+.stat small { color: var(--brown); }
+
+/* ---------- keyboard ---------- */
+
+.keyboard-wrap { position: relative; padding: 1rem; }
+
+/* NOTE: simple-keyboard strips the container's own classes on init and applies
+   .hg-theme-default — so theme rules must target that, not .simple-keyboard. */
+.hg-theme-default {
+  background: transparent;
+  font-family: inherit;
+}
+.hg-theme-default .hg-button {
+  background: var(--pink-soft);
+  border: 2px solid var(--brown-light);
+  border-bottom-width: 4px;
+  border-radius: 10px;
+  color: var(--brown-dark);
+  font-weight: bold;
+  height: 44px;
+}
+.hg-theme-default .hg-button.key-pressed {
+  animation: key-squish 0.18s ease-out;
+  background: var(--banana);
+  border-color: var(--brown);
+  color: var(--brown-dark);
+  transform: translateY(3px) scale(0.94);
+  border-bottom-width: 2px;
+  box-shadow: 0 0 12px 2px var(--banana-dark);
+}
+@keyframes key-squish {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(4px) scale(0.88); }
+  100% { transform: translateY(3px) scale(0.94); }
+}
+.hg-theme-default .hg-button.key-caps-on {
+  background: var(--pink-deep);
+  color: white;
+  border-color: var(--brown);
+}
+
+.caps-indicator {
+  position: absolute; top: 8px; right: 14px;
+  background: var(--pink-deep); color: white;
+  font-weight: bold; font-size: 0.8rem;
+  padding: 0.25rem 0.7rem; border-radius: 999px;
+}
+
+/* ---------- banana pops ---------- */
+
+.banana-layer {
+  position: absolute; inset: 0;
+  pointer-events: none; overflow: hidden;
+  border-radius: var(--card-radius);
+}
+.banana-pop {
+  position: absolute; bottom: 0;
+  font-size: 2.2rem;
+  animation: banana-fly 1.1s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+}
+@keyframes banana-fly {
+  0%   { transform: translateY(20%) rotate(0) scale(0.4); opacity: 0; }
+  15%  { opacity: 1; }
+  60%  { transform: translateY(-130%) rotate(var(--spin, 240deg)) scale(1.15); opacity: 1; }
+  100% { transform: translateY(-90%) rotate(var(--spin, 240deg)) scale(1); opacity: 0; }
+}
+
+/* ---------- split view ---------- */
+
+.split-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 720px) { .split-view { grid-template-columns: 1fr; } }
+
+.pane h3 { margin-top: 0; }
+
+.live-feed {
+  height: 260px; overflow-y: auto;
+  background: var(--pink-soft);
+  border: 2px dashed var(--brown-light);
+  border-radius: 14px;
+  padding: 0.75rem;
+  font-family: "Courier New", monospace;
+  font-size: 0.95rem;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.word-list {
+  height: 260px; overflow-y: auto;
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  align-content: flex-start;
+  padding: 0.5rem;
+}
+.word-chip {
+  background: linear-gradient(180deg, var(--banana), var(--banana-dark));
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-weight: bold;
+  height: fit-content;
+}
+.pop-in { animation: pop-in 0.3s cubic-bezier(0.3, 1.6, 0.6, 1); }
+@keyframes pop-in {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* ---------- summary modal ---------- */
+
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(94, 63, 44, 0.45);
+  display: grid; place-items: center;
+  z-index: 10;
+}
+.modal-card { max-width: 420px; text-align: center; background: var(--pink-soft); }
+
+/* ---------- footer ---------- */
+
+.app-footer { text-align: center; margin-top: 2rem; color: var(--brown); opacity: 0.75; }
+.app-footer a { color: var(--brown-dark); }

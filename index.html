@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monkey Typewriter</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐒</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/css/index.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1><span class="wiggle">🐒</span> Monkey Typewriter <span class="wiggle delay">⌨️</span></h1>
+    <p class="tagline">Infinite monkeys, one keyboard. Will yours write Shakespeare?</p>
+  </header>
+
+  <!-- ===================== Setup screen ===================== -->
+  <section id="setup-screen" class="card setup-card">
+    <h2>🍌 Set up your monkey</h2>
+    <form id="setup-form">
+      <div class="field-row">
+        <label class="field">
+          <span>⌨️ Keyboard layout</span>
+          <select id="layout-select"></select>
+        </label>
+        <label class="field">
+          <span>📖 Dictionary language</span>
+          <select id="language-select"></select>
+        </label>
+        <label class="field">
+          <span>⏱️ Session length (minutes)</span>
+          <input id="duration-input" type="number" min="1" value="5" required />
+        </label>
+        <label class="field">
+          <span>💨 Typing speed (keys/sec)</span>
+          <input id="speed-input" type="number" min="1" value="12" required />
+        </label>
+        <label class="field">
+          <span>✨ Key animation</span>
+          <input id="anim-checkbox" type="checkbox" checked />
+        </label>
+      </div>
+      <p id="speed-notice" class="speed-notice hidden">
+        ⚡ Whoa, speedy monkey! At very high speeds the key animation can get janky —
+        you can switch it off here or during the session.
+      </p>
+      <p id="perf-warning" class="speed-notice perf-warning hidden">
+        🚨 Over 100 keys/sec the simulation itself can cause performance problems and
+        overload your system — especially on long sessions. Proceed at your own risk!
+      </p>
+
+      <div class="preview-wrap">
+        <h3>Keyboard preview</h3>
+        <div id="preview-keyboard" class="simple-keyboard preview-keyboard"></div>
+      </div>
+
+      <button type="submit" id="start-btn" class="big-btn">
+        🐒 Release the monkey!
+      </button>
+      <p id="dict-status" class="dict-status" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ===================== Session screen ===================== -->
+  <section id="session-screen" class="hidden">
+    <div class="session-bar card">
+      <div class="monkey-stage" aria-hidden="true">
+        <div class="monkey" id="monkey">🐵</div>
+        <div class="monkey-arm left" id="arm-left">🤚</div>
+        <div class="monkey-arm right" id="arm-right">🤚</div>
+        <div class="typewriter">📠</div>
+      </div>
+      <div class="session-stats">
+        <div class="stat"><span id="time-left">--:--</span><small>time left</small></div>
+        <div class="stat"><span id="keystroke-count">0</span><small>keystrokes</small></div>
+        <div class="stat"><span id="word-count">0</span><small>real words</small></div>
+        <div class="stat"><span id="best-word">—</span><small>longest word</small></div>
+      </div>
+      <div class="session-actions">
+        <button id="anim-btn" class="big-btn small-btn" type="button">✨ Keys: ON</button>
+        <button id="stop-btn" class="big-btn small-btn">🛑 Stop</button>
+      </div>
+    </div>
+
+    <div class="keyboard-wrap card">
+      <div id="live-keyboard" class="simple-keyboard live-keyboard"></div>
+      <div id="banana-layer" class="banana-layer" aria-hidden="true"></div>
+      <div id="caps-indicator" class="caps-indicator hidden">🔒 CAPS LOCK ON</div>
+    </div>
+
+    <div class="split-view">
+      <div class="card pane">
+        <h3>📜 Live feed</h3>
+        <div id="live-feed" class="live-feed" aria-live="off"></div>
+      </div>
+      <div class="card pane">
+        <h3>🍌 Real words found</h3>
+        <div id="word-list" class="word-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Summary modal ===================== -->
+  <div id="summary-modal" class="modal hidden">
+    <div class="card modal-card">
+      <h2>🎉 Session over!</h2>
+      <p id="summary-text"></p>
+      <div class="modal-actions">
+        <button id="export-btn" class="big-btn small-btn" type="button">💾 Export JSON</button>
+        <button id="again-btn" class="big-btn small-btn">🐒 Go again</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Made with 🍌 · dictionaries from
+    <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a>
+    · keyboard by
+    <a href="https://github.com/hodgef/simple-keyboard" target="_blank" rel="noopener">simple-keyboard</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/simple-keyboard-layouts@3/build/index.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
